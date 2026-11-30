@@ -1,0 +1,201 @@
+Age,Salary,Experience,Department,Selected
+26.0,91910.0,9.0,Mining,0
+39.0,76044.0,2.0,Mining,0
+48.0,87214.0,17.0,Computer Science,0
+34.0,53827.0,12.0,Mechanical,0
+30.0,75820.0,6.0,Electrical,1
+27.0,,3.0,Electrical,1
+48.0,95450.0,12.0,Mining,0
+40.0,42299.0,19.0,Mining,0
+26.0,63585.0,0.0,Computer Science,1
+45.0,84044.0,7.0,Electrical,1
+,62557.0,13.0,Mining,1
+42.0,69080.0,15.0,Mechanical,1
+30.0,22693.0,13.0,Mechanical,0
+30.0,89163.0,11.0,Mining,1
+43.0,45939.0,18.0,Mining,0
+40.0,68925.0,,Electrical,1
+23.0,62941.0,1.0,Electrical,1
+27.0,41834.0,1.0,Computer Science,1
+43.0,38047.0,18.0,Electrical,1
+22.0,46105.0,16.0,Mechanical,1
+41.0,95766.0,19.0,Mechanical,0
+40.0,35707.0,9.0,Mining,0
+21.0,41976.0,5.0,Electrical,1
+43.0,64262.0,14.0,Computer Science,1
+31.0,43776.0,10.0,Mechanical,0
+49.0,50080.0,4.0,Mechanical,1
+25.0,86842.0,0.0,Computer Science,1
+21.0,81373.0,7.0,Computer Science,0
+47.0,26776.0,11.0,Mechanical,1
+40.0,75016.0,11.0,Mechanical,1
+20.0,29474.0,4.0,Computer Science,0
+31.0,78053.0,6.0,Mechanical,0
+45.0,41959.0,3.0,Mining,0
+41.0,25530.0,5.0,Mining,1
+48.0,23748.0,12.0,Computer Science,0
+31.0,33545.0,19.0,Electrical,0
+44.0,86199.0,14.0,Computer Science,0
+36.0,54766.0,2.0,Computer Science,0
+46.0,93530.0,7.0,Electrical,0
+46.0,81087.0,19.0,Electrical,0
+29.0,88840.0,15.0,Electrical,1
+47.0,74384.0,12.0,Mining,1
+47.0,71005.0,17.0,Mechanical,0
+35.0,66576.0,9.0,Mining,0
+34.0,59353.0,18.0,Mechanical,0
+49.0,82003.0,16.0,Mining,1
+49.0,72733.0,18.0,Mechanical,1
+34.0,85318.0,4.0,Mining,1
+49.0,43664.0,8.0,Electrical,1
+38.0,87172.0,11.0,Computer Science,1
+31.0,46736.0,0.0,Mining,1
+42.0,20854.0,0.0,Mechanical,1
+39.0,58623.0,14.0,Electrical,1
+44.0,27392.0,1.0,Mining,1
+22.0,75680.0,15.0,Mining,0
+24.0,66717.0,7.0,Electrical,0
+38.0,70859.0,12.0,Mining,0
+26.0,46309.0,0.0,Computer Science,0
+40.0,83734.0,15.0,Mining,1
+28.0,90467.0,6.0,Computer Science,1
+26.0,72662.0,4.0,Computer Science,0
+37.0,32688.0,2.0,Electrical,1
+23.0,45342.0,11.0,Mining,0
+44.0,57157.0,15.0,Electrical,1
+47.0,87863.0,18.0,Mining,0
+33.0,72083.0,4.0,Mining,1
+37.0,85733.0,13.0,Mechanical,1
+45.0,54698.0,4.0,Mining,0
+28.0,42671.0,14.0,Electrical,1
+45.0,45184.0,16.0,Computer Science,0
+40.0,62107.0,13.0,Mining,0
+21.0,71663.0,19.0,Mechanical,0
+39.0,35708.0,4.0,Electrical,0
+47.0,69811.0,11.0,Mining,1
+34.0,22811.0,15.0,Electrical,1
+47.0,76250.0,15.0,Mechanical,1
+26.0,92082.0,6.0,Mechanical,0
+31.0,54754.0,3.0,Electrical,1
+48.0,31411.0,0.0,Mining,0
+27.0,22911.0,4.0,Computer Science,1
+34.0,87270.0,9.0,Mechanical,1
+22.0,28680.0,4.0,Mining,1
+33.0,91295.0,3.0,Mining,0
+36.0,31111.0,1.0,Computer Science,1
+23.0,57504.0,19.0,Mechanical,1
+37.0,21802.0,9.0,Mechanical,0
+27.0,28155.0,18.0,Mining,1
+23.0,93656.0,0.0,Mining,0
+21.0,59384.0,4.0,Computer Science,1
+49.0,67254.0,12.0,Computer Science,0
+25.0,41918.0,3.0,Mechanical,0
+41.0,80713.0,15.0,Electrical,1
+29.0,50306.0,15.0,Mechanical,0
+23.0,36646.0,1.0,Mining,0
+41.0,66843.0,16.0,Mechanical,0
+48.0,36371.0,19.0,Electrical,0
+37.0,97371.0,11.0,Computer Science,0
+45.0,22049.0,17.0,Electrical,0
+31.0,51616.0,2.0,Electrical,1
+21.0,40932.0,0.0,Electrical,0
+29.0,49855.0,0.0,Computer Science,0
+49.0,81434.0,18.0,Electrical,1
+23.0,92694.0,10.0,Electrical,1
+33.0,63016.0,4.0,Electrical,1
+35.0,27400.0,11.0,Mining,1
+34.0,62642.0,2.0,Electrical,1
+27.0,35151.0,0.0,Computer Science,1
+33.0,71407.0,0.0,Electrical,1
+42.0,86690.0,7.0,Electrical,0
+47.0,24499.0,9.0,Computer Science,0
+44.0,26295.0,10.0,Electrical,1
+49.0,79040.0,11.0,Computer Science,0
+27.0,32183.0,12.0,Electrical,0
+40.0,49299.0,11.0,Computer Science,0
+35.0,32874.0,13.0,Electrical,1
+32.0,52711.0,1.0,Electrical,1
+37.0,25539.0,18.0,Mining,0
+34.0,73351.0,17.0,Mining,1
+40.0,81267.0,2.0,Electrical,0
+43.0,68354.0,16.0,Electrical,0
+45.0,22557.0,7.0,Mechanical,0
+44.0,58360.0,9.0,Computer Science,0
+47.0,22200.0,1.0,Mechanical,1
+47.0,88497.0,18.0,Mining,1
+47.0,66975.0,8.0,Mining,1
+32.0,41357.0,6.0,Mining,0
+28.0,97505.0,3.0,Mining,1
+48.0,22869.0,17.0,Electrical,0
+34.0,81135.0,12.0,Mining,1
+32.0,70108.0,10.0,Electrical,0
+20.0,58467.0,3.0,Electrical,0
+44.0,43328.0,3.0,Mining,0
+26.0,23987.0,9.0,Mining,1
+28.0,78871.0,4.0,Computer Science,1
+43.0,42399.0,8.0,Mechanical,1
+20.0,66214.0,2.0,Mining,1
+31.0,90271.0,16.0,Computer Science,0
+27.0,64064.0,2.0,Computer Science,1
+43.0,90091.0,15.0,Mechanical,1
+30.0,60818.0,3.0,Electrical,0
+38.0,65525.0,17.0,Mining,0
+36.0,39830.0,16.0,Mechanical,0
+27.0,37429.0,6.0,Mining,1
+22.0,26893.0,4.0,Computer Science,0
+22.0,99909.0,11.0,Computer Science,0
+20.0,67333.0,16.0,Electrical,0
+46.0,23436.0,12.0,Computer Science,1
+24.0,94290.0,2.0,Computer Science,0
+29.0,96213.0,8.0,Mechanical,1
+26.0,25895.0,16.0,Mining,1
+45.0,39738.0,16.0,Mining,0
+28.0,50746.0,19.0,Mechanical,0
+47.0,69377.0,15.0,Electrical,1
+26.0,68404.0,12.0,Mining,0
+28.0,74045.0,18.0,Computer Science,0
+27.0,59790.0,16.0,Mining,1
+31.0,25600.0,3.0,Computer Science,1
+21.0,60764.0,11.0,Electrical,0
+20.0,94543.0,8.0,Mechanical,1
+35.0,65714.0,18.0,Mining,0
+42.0,76835.0,11.0,Mechanical,0
+42.0,93744.0,8.0,Mining,0
+49.0,76491.0,6.0,Computer Science,1
+43.0,38589.0,13.0,Mechanical,0
+24.0,63484.0,19.0,Mining,0
+22.0,56212.0,18.0,Computer Science,0
+31.0,63525.0,14.0,Mechanical,1
+27.0,67202.0,15.0,Mechanical,1
+41.0,52635.0,4.0,Mining,1
+46.0,83208.0,2.0,Mining,1
+22.0,53828.0,11.0,Mining,1
+20.0,38711.0,19.0,Computer Science,0
+22.0,23420.0,3.0,Mining,1
+24.0,20301.0,15.0,Mechanical,1
+34.0,65236.0,6.0,Mechanical,1
+33.0,86235.0,12.0,Mining,0
+22.0,74240.0,9.0,Mining,1
+20.0,85726.0,6.0,Electrical,1
+24.0,30492.0,13.0,Mechanical,0
+45.0,26102.0,4.0,Computer Science,1
+42.0,70336.0,2.0,Electrical,0
+33.0,46641.0,10.0,Mining,0
+26.0,54584.0,10.0,Mining,0
+46.0,52745.0,17.0,Mechanical,0
+28.0,43093.0,14.0,Mining,0
+34.0,86105.0,11.0,Computer Science,1
+34.0,71885.0,8.0,Mechanical,0
+45.0,56631.0,9.0,Mining,0
+29.0,92991.0,11.0,Mechanical,1
+47.0,24014.0,16.0,Mining,0
+32.0,31093.0,5.0,Mining,1
+38.0,38070.0,6.0,Mining,1
+26.0,55777.0,13.0,Computer Science,1
+36.0,76958.0,12.0,Computer Science,0
+39.0,30729.0,7.0,Mechanical,0
+48.0,65017.0,9.0,Mining,0
+23.0,86320.0,8.0,Mining,1
+49.0,47751.0,17.0,Computer Science,0
+24.0,98069.0,1.0,Mining,0
+42.0,74748.0,4.0,Computer Science,0
