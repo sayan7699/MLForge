@@ -154,3 +154,45 @@ def get_all_datasets():
     except httpx.HTTPError as exc:
 
         return {"error": str(exc)}
+
+def get_all_algorithms(category=None):
+    """
+    Retrieve registered algorithms from FastAPI.
+    Optionally filter by category.
+    """
+
+    try:
+        params = {}
+
+        if category:
+            params["category"] = category
+
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/algorithms/",
+            params=params,
+            timeout=20.0
+        )
+
+        response.raise_for_status()
+        return response.json()
+
+    except httpx.HTTPError as exc:
+        return {"error": str(exc)}
+
+
+def get_algorithm_details(algorithm_id):
+    """
+    Retrieve details of an individual algorithm.
+    """
+
+    try:
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/algorithms/{algorithm_id}",
+            timeout=20.0
+        )
+
+        response.raise_for_status()
+        return response.json()
+
+    except httpx.HTTPError as exc:
+        return {"error": str(exc)}

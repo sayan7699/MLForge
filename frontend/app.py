@@ -434,17 +434,17 @@ def show_placeholder(page_name):
 # ==========================================
 
 if selected_page == "Dashboard":
-
     show_dashboard()
 
 elif selected_page == "Dataset Explorer":
-
     from pages.dataset_explorer import render_dataset_explorer
-
     render_dataset_explorer()
 
-else:
+elif selected_page == "Algorithm Playground":
+    from pages.algorithm_playground import render_algorithm_playground
+    render_algorithm_playground()
 
+else:
     show_placeholder(selected_page)
 
 
