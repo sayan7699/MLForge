@@ -1,5 +1,6 @@
 import os
 import httpx
+import requests
 
 
 API_BASE_URL = os.getenv(
@@ -52,3 +53,104 @@ def get_backend_root():
 
     except httpx.HTTPError:
         return None
+
+def upload_dataset(file_name, file_content):
+
+    try:
+        response = httpx.post(
+            f"{API_BASE_URL}/api/v1/datasets/upload",
+            files={
+                "file": (
+                    file_name,
+                    file_content,
+                    "text/csv"
+                )
+            },
+            timeout=60.0
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except httpx.HTTPError as exc:
+
+        return {
+            "error": str(exc)
+        }
+
+
+def get_dataset_preview(dataset_id, offset=0, limit=25):
+    """
+    Fetch a paginated dataset preview from FastAPI.
+    """
+
+    try:
+        response = requests.get(
+            f"{API_BASE_URL}/api/v1/datasets/{dataset_id}/preview",
+            params={
+                "offset": offset,
+                "limit": limit
+            },
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except requests.exceptions.RequestException as error:
+        return {
+            "error": str(error)
+        }
+
+
+def get_dataset_info(dataset_id):
+
+    try:
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/datasets/{dataset_id}/info",
+            timeout=20.0
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except httpx.HTTPError as exc:
+
+        return {"error": str(exc)}
+
+
+def get_dataset_analysis(dataset_id):
+
+    try:
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/datasets/{dataset_id}/analysis",
+            timeout=20.0
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except httpx.HTTPError as exc:
+
+        return {"error": str(exc)}
+
+
+def get_all_datasets():
+
+    try:
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/datasets/",
+            timeout=20.0
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except httpx.HTTPError as exc:
+
+        return {"error": str(exc)}

@@ -173,7 +173,7 @@ with st.sidebar:
 
     st.markdown("### SYSTEM")
 
-    if st.button("Check Backend Status", use_container_width=True):
+    if st.button("Check Backend Status", width="stretch"):
         st.cache_data.clear()
         st.rerun()
 
@@ -436,6 +436,12 @@ def show_placeholder(page_name):
 if selected_page == "Dashboard":
 
     show_dashboard()
+
+elif selected_page == "Dataset Explorer":
+
+    from pages.dataset_explorer import render_dataset_explorer
+
+    render_dataset_explorer()
 
 else:
 
