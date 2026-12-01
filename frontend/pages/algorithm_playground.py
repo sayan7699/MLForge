@@ -2,11 +2,11 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from utils.dataset_context import get_active_dataset
 
 from utils.api_client import (
     get_all_algorithms,
     get_algorithm_details,
-    get_all_datasets,
     get_dataset_info,
     train_model
 )
@@ -178,38 +178,27 @@ def render_algorithm_playground():
                 configured_parameters[name] = value
 
     # ======================================
-    # DATASET SELECTION
+    # GLOBAL DATASET SELECTION
     # ======================================
 
     st.divider()
-    st.subheader("5. Select Dataset")
 
-    datasets_result = get_all_datasets()
+    st.subheader("5. Active Dataset")
 
-    if "error" in datasets_result:
-        st.error(datasets_result["error"])
-        return
+    active_dataset = get_active_dataset()
 
-    datasets = datasets_result["datasets"]
+    if not active_dataset:
 
-    if not datasets:
         st.warning(
-            "No datasets available. Upload a CSV through Dataset Explorer."
+            "No active dataset selected. "
+            "Select a dataset from the global sidebar selector."
         )
+
         return
 
-    dataset_options = {
-        item["filename"]: item["dataset_id"]
-        for item in datasets
-    }
+    dataset_id = active_dataset["dataset_id"]
 
-    selected_filename = st.selectbox(
-        "Choose Training Dataset",
-        list(dataset_options.keys()),
-        key="playground_dataset"
-    )
-
-    dataset_id = dataset_options[selected_filename]
+    selected_filename = active_dataset["filename"]
 
     info = get_dataset_info(dataset_id)
 
@@ -218,7 +207,7 @@ def render_algorithm_playground():
         return
 
     st.success(
-        f"Selected: {selected_filename} "
+        f"Active Dataset: {selected_filename} "
         f"({info['total_rows']:,} rows, "
         f"{info['total_columns']} columns)"
     )

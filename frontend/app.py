@@ -2,6 +2,7 @@ import streamlit as st
 import plotly.graph_objects as go
 
 from utils.api_client import check_backend_health
+from utils.dataset_context import render_global_dataset_selector
 
 
 # ==========================================
@@ -168,6 +169,14 @@ with st.sidebar:
         key="selected_page",
         label_visibility="collapsed"
     )
+
+    st.divider()
+
+    # ==========================================
+    # GLOBAL DATASET SELECTOR
+    # ==========================================
+
+    render_global_dataset_selector()
 
     st.divider()
 

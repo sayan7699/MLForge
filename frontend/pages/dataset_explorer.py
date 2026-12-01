@@ -1,13 +1,13 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from utils.dataset_context import get_active_dataset
 
 from utils.api_client import (
     upload_dataset,
     get_dataset_preview,
     get_dataset_info,
-    get_dataset_analysis,
-    get_all_datasets
+    get_dataset_analysis
 )
 
 def make_dataframe_display_compatible(df):
@@ -62,7 +62,14 @@ def render_dataset_explorer():
 
             else:
 
-                st.session_state.dataset_id = result["dataset_id"]
+                st.session_state["active_dataset_id"] = result["dataset_id"]
+
+                st.session_state["active_dataset"] = {
+                    "dataset_id": result["dataset_id"],
+                    "filename": result["filename"],
+                    "total_rows": result.get("total_rows", 0),
+                    "total_columns": result.get("total_columns", 0)
+                }
 
                 st.success(
                     f"Successfully uploaded {result['filename']}."
@@ -73,39 +80,24 @@ def render_dataset_explorer():
     st.divider()
 
     # ======================================
-    # EXISTING DATASETS
+    # GLOBAL ACTIVE DATASET
     # ======================================
 
-    st.subheader("Available Datasets")
+    st.subheader("Active Dataset")
 
-    datasets_result = get_all_datasets()
+    active_dataset = get_active_dataset()
 
-    if "error" in datasets_result:
-
-        st.error(datasets_result["error"])
+    if not active_dataset:
+        st.info(
+            "No active dataset selected. "
+            "Please upload and select a dataset from the sidebar."
+        )
         return
 
-    datasets = datasets_result["datasets"]
+    dataset_id = active_dataset["dataset_id"]
+    selected_filename = active_dataset["filename"]
 
-    if not datasets:
-
-        st.info("No datasets uploaded yet. Upload a CSV to begin.")
-        return
-
-    dataset_options = {
-        item["filename"]: item["dataset_id"]
-        for item in datasets
-    }
-
-    selected_filename = st.selectbox(
-        "Select a dataset",
-        list(dataset_options.keys())
-    )
-
-    dataset_id = dataset_options[selected_filename]
-
-    st.session_state.dataset_id = dataset_id
-
+    st.success(f"Currently exploring: {selected_filename}")
     # ======================================
     # DATASET INFORMATION
     # ======================================
