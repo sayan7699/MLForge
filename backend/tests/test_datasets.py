@@ -186,7 +186,7 @@ def test_invalid_dataset_id(client):
 def test_invalid_preview_limit(client, uploaded_dataset):
 
     response = client.get(
-        f"/api/v1/datasets/{uploaded_dataset}/preview?limit=500"
+        f"/api/v1/datasets/{uploaded_dataset}/preview?limit=1001"
     )
 
     assert response.status_code == 422

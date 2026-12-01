@@ -196,3 +196,46 @@ def get_algorithm_details(algorithm_id):
 
     except httpx.HTTPError as exc:
         return {"error": str(exc)}
+    
+
+def train_model(training_config):
+    """
+    Submit a model training request to the FastAPI backend.
+
+    Parameters:
+        training_config: Dictionary containing dataset,
+        algorithm, features, target and hyperparameters.
+
+    Returns:
+        Training results or an error dictionary.
+    """
+
+    try:
+        response = httpx.post(
+            f"{API_BASE_URL}/api/v1/training/train",
+            json=training_config,
+            timeout=180.0
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except httpx.HTTPStatusError as exc:
+        try:
+            error_detail = exc.response.json().get(
+                "detail",
+                exc.response.text
+            )
+        except ValueError:
+            error_detail = exc.response.text
+
+        return {
+            "error": error_detail,
+            "status_code": exc.response.status_code
+        }
+
+    except httpx.HTTPError as exc:
+        return {
+            "error": str(exc)
+        }
