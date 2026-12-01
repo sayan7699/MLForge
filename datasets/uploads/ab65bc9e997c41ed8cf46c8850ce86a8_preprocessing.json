@@ -1,0 +1,40 @@
+{
+    "experiment_id": "955989e60e8a4f38887131be4e57707e",
+    "source_dataset_id": "1b159cf59e43477d9fae78e40132aeab",
+    "processed_dataset_id": "ab65bc9e997c41ed8cf46c8850ce86a8",
+    "operations": {
+        "dataset_id": "1b159cf59e43477d9fae78e40132aeab",
+        "imputation_strategy": "none",
+        "fill_value": 0,
+        "encoding_method": "none",
+        "encoding_columns": [],
+        "scaling_method": "none",
+        "scaling_columns": [],
+        "remove_duplicates": false,
+        "replace_infinity": true,
+        "feature_selection_method": "variance",
+        "selection_columns": [
+            "Constant",
+            "Variable"
+        ],
+        "selection_threshold": 0.0,
+        "correlation_threshold": 0.95,
+        "k": 5,
+        "score_function": "f_classif",
+        "target_column": "Target"
+    },
+    "original_shape": [
+        5,
+        3
+    ],
+    "processed_shape": [
+        5,
+        2
+    ],
+    "original_missing_values": 0,
+    "remaining_missing_values": 0,
+    "removed_duplicate_rows": 0,
+    "removed_columns": [
+        "Constant"
+    ]
+}

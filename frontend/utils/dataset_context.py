@@ -11,6 +11,8 @@ def render_global_dataset_selector():
     st.markdown("### ACTIVE DATASET")
 
     result = get_all_datasets()
+    st.write("DEBUG - Dataset API Response:")
+    st.json(result)
 
     if "error" in result:
         st.warning(f"Dataset service unavailable: {result['error']}")
@@ -23,13 +25,27 @@ def render_global_dataset_selector():
         st.session_state.pop("active_dataset", None)
         st.session_state.pop("active_dataset_id", None)
         st.session_state.pop("active_dataset_selector", None)
+        st.session_state.pop("pending_active_dataset_id", None)
         return None
 
     dataset_lookup = {
-        item["dataset_id"]: item for item in datasets
+        item["dataset_id"]: item
+        for item in datasets
+        if isinstance(item, dict)
+        and item.get("dataset_id")
+        and item.get("filename")
     }
-
     dataset_ids = list(dataset_lookup.keys())
+
+    # Process pending dataset selection before creating the widget.
+    pending_id = st.session_state.pop(
+        "pending_active_dataset_id",
+        None
+    )
+
+    if pending_id in dataset_lookup:
+        st.session_state["active_dataset_selector"] = pending_id
+        st.session_state["active_dataset_id"] = pending_id
 
     current_id = st.session_state.get("active_dataset_id")
 

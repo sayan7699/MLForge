@@ -271,14 +271,30 @@ class DatasetService:
 
         datasets = []
 
+        required_fields = {
+            "dataset_id",
+            "filename",
+            "rows",
+            "columns"
+        }
+
         for metadata_path in UPLOAD_DIR.glob("*.json"):
+
+            # Skip preprocessing history files
+            if metadata_path.stem.endswith("_preprocessing"):
+                continue
 
             try:
                 metadata = json.loads(
                     metadata_path.read_text(encoding="utf-8")
                 )
 
-                datasets.append(metadata)
+                # Include only valid dataset metadata
+                if (
+                    isinstance(metadata, dict)
+                    and required_fields.issubset(metadata.keys())
+                ):
+                    datasets.append(metadata)
 
             except (OSError, json.JSONDecodeError):
                 continue

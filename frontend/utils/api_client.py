@@ -239,3 +239,50 @@ def train_model(training_config):
         return {
             "error": str(exc)
         }
+
+def get_preprocessing_preview(dataset_id):
+    try:
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/preprocessing/preview/{dataset_id}",
+            timeout=30
+        )
+        response.raise_for_status()
+        return response.json()
+
+    except httpx.HTTPError as error:
+        return {"error": str(error)}
+
+
+def apply_preprocessing(config):
+    try:
+        response = httpx.post(
+            f"{API_BASE_URL}/api/v1/preprocessing/apply",
+            json=config,
+            timeout=180
+        )
+        response.raise_for_status()
+        return response.json()
+
+    except httpx.HTTPStatusError as error:
+        try:
+            detail = error.response.json().get("detail", str(error))
+        except ValueError:
+            detail = str(error)
+
+        return {"error": detail}
+
+    except httpx.HTTPError as error:
+        return {"error": str(error)}
+
+
+def get_preprocessing_history(dataset_id):
+    try:
+        response = httpx.get(
+            f"{API_BASE_URL}/api/v1/preprocessing/history/{dataset_id}",
+            timeout=30
+        )
+        response.raise_for_status()
+        return response.json()
+
+    except httpx.HTTPError as error:
+        return {"error": str(error)}

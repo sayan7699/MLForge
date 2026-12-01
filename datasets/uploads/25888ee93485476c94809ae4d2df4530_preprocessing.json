@@ -1,0 +1,37 @@
+{
+    "experiment_id": "963f6e166e054af7b882be894153f5fa",
+    "source_dataset_id": "245d89d1d1404b83ae729c4739b55931",
+    "processed_dataset_id": "25888ee93485476c94809ae4d2df4530",
+    "operations": {
+        "dataset_id": "245d89d1d1404b83ae729c4739b55931",
+        "imputation_strategy": "mean",
+        "fill_value": 0,
+        "encoding_method": "none",
+        "encoding_columns": [],
+        "scaling_method": "standard",
+        "scaling_columns": [
+            "Salary"
+        ],
+        "remove_duplicates": false,
+        "replace_infinity": true,
+        "feature_selection_method": "none",
+        "selection_columns": [],
+        "selection_threshold": 0.0,
+        "correlation_threshold": 0.95,
+        "k": 5,
+        "score_function": "f_classif",
+        "target_column": null
+    },
+    "original_shape": [
+        5,
+        4
+    ],
+    "processed_shape": [
+        5,
+        4
+    ],
+    "original_missing_values": 1,
+    "remaining_missing_values": 0,
+    "removed_duplicate_rows": 0,
+    "removed_columns": []
+}

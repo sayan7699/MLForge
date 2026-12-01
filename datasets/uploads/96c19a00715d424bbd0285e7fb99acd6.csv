@@ -1,0 +1,6 @@
+Age,Salary,Department,Target
+20.0,20000,IT,0
+25.0,25000,HR,1
+100.0,30000,IT,0
+35.0,35000,Finance,1
+40.0,40000,HR,0

@@ -437,7 +437,6 @@ def show_placeholder(page_name):
         """
     )
 
-
 # ==========================================
 # PAGE ROUTING
 # ==========================================
@@ -448,6 +447,10 @@ if selected_page == "Dashboard":
 elif selected_page == "Dataset Explorer":
     from pages.dataset_explorer import render_dataset_explorer
     render_dataset_explorer()
+
+elif selected_page == "Preprocessing":
+    from pages.preprocessing import render_preprocessing
+    render_preprocessing()
 
 elif selected_page == "Algorithm Playground":
     from pages.algorithm_playground import render_algorithm_playground

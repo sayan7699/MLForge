@@ -1,0 +1,39 @@
+{
+    "experiment_id": "34dccd091b3a4b7a9208b5a7f4198ee3",
+    "source_dataset_id": "60410dd5e3ff46cda2582b72d90d984b",
+    "processed_dataset_id": "9fb1c6a9bf7b4df19820ac7511ab7bb8",
+    "operations": {
+        "dataset_id": "60410dd5e3ff46cda2582b72d90d984b",
+        "imputation_strategy": "none",
+        "fill_value": 0,
+        "encoding_method": "onehot",
+        "encoding_columns": [
+            "Department"
+        ],
+        "scaling_method": "none",
+        "scaling_columns": [],
+        "remove_duplicates": false,
+        "replace_infinity": true,
+        "feature_selection_method": "none",
+        "selection_columns": [],
+        "selection_threshold": 0.0,
+        "correlation_threshold": 0.95,
+        "k": 5,
+        "score_function": "f_classif",
+        "target_column": null
+    },
+    "original_shape": [
+        5,
+        4
+    ],
+    "processed_shape": [
+        5,
+        6
+    ],
+    "original_missing_values": 1,
+    "remaining_missing_values": 1,
+    "removed_duplicate_rows": 0,
+    "removed_columns": [
+        "Department"
+    ]
+}
