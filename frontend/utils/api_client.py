@@ -286,3 +286,32 @@ def get_preprocessing_history(dataset_id):
 
     except httpx.HTTPError as error:
         return {"error": str(error)}
+
+def apply_feature_selection(selection_config):
+    """Submit a feature-selection request to the FastAPI backend."""
+    try:
+        response = httpx.post(
+            f"{API_BASE_URL}/api/v1/feature-selection/apply",
+            json=selection_config,
+            timeout=180.0,
+        )
+        response.raise_for_status()
+        return response.json()
+
+    except httpx.HTTPStatusError as exc:
+        try:
+            detail = exc.response.json().get(
+                "detail", "Feature selection failed."
+            )
+        except ValueError:
+            detail = exc.response.text or "Feature selection failed."
+
+        return {
+            "error": detail,
+            "status_code": exc.response.status_code,
+        }
+
+    except httpx.HTTPError as exc:
+        return {
+            "error": f"Could not connect to MLForge backend: {exc}"
+        }

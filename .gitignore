@@ -2,6 +2,9 @@
 venv/
 .env/
 
+# Uploaded datasets and generated metadata
+datasets/uploads/
+
 # Python
 __pycache__/
 *.py[cod]

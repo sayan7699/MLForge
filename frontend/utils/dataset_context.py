@@ -11,14 +11,19 @@ def render_global_dataset_selector():
     st.markdown("### ACTIVE DATASET")
 
     result = get_all_datasets()
-    st.write("DEBUG - Dataset API Response:")
-    st.json(result)
+
+    if not isinstance(result, dict):
+        st.error("The dataset service returned an invalid response.")
+        return None
 
     if "error" in result:
         st.warning(f"Dataset service unavailable: {result['error']}")
         return None
 
     datasets = result.get("datasets", [])
+    if not isinstance(datasets, list):
+        st.error("The dataset service returned an invalid dataset list.")
+        return None
 
     if not datasets:
         st.info("Upload a dataset to get started.")
@@ -36,6 +41,10 @@ def render_global_dataset_selector():
         and item.get("filename")
     }
     dataset_ids = list(dataset_lookup.keys())
+
+    if not dataset_ids:
+        st.error("No valid dataset entries were returned by the backend.")
+        return None
 
     # Process pending dataset selection before creating the widget.
     pending_id = st.session_state.pop(

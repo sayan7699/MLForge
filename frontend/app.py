@@ -456,6 +456,10 @@ elif selected_page == "Algorithm Playground":
     from pages.algorithm_playground import render_algorithm_playground
     render_algorithm_playground()
 
+elif selected_page == "Feature Selection":
+    from pages.feature_selection import render_feature_selection
+    render_feature_selection()
+
 else:
     show_placeholder(selected_page)
 
